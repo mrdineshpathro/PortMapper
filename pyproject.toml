@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "portmapper"
+version = "1.1.0"
+description = "CLI tool for Kali Linux to map open TCP ports across authorized IP addresses and CIDR ranges."
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Dinesh"},
+]
+keywords = ["cybersecurity", "kali-linux", "port-scanner", "networking", "cli", "tcp"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Information Technology",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: System :: Networking",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/mrdineshpathro/PortMapper"
+Repository = "https://github.com/mrdineshpathro/PortMapper"
+Author = "https://github.com/mrdineshpathro"
+
+[project.scripts]
+portmapper = "portmapper:main"
+
+[tool.setuptools]
+py-modules = ["portmapper"]
