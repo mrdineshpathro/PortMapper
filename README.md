@@ -197,6 +197,10 @@ python3 -m unittest discover -s tests -v
 - **Instagram:** https://www.instagram.com/mr_dineshpatro
 - **Support:** https://buymeacoffee.com/mrdineshpathro
 
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for release notes and version history.
+
 ## License
 
 Licensed under the [MIT License](LICENSE).
