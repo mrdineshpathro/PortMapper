@@ -4,15 +4,25 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "portmapper"
-version = "1.1.0"
-description = "CLI tool for Kali Linux to map open TCP ports across authorized IP addresses and CIDR ranges."
+version = "2.0.0"
+description = "Fast, dependency-free TCP port mapper with hostname targets, service detection, TLS certificates, async scanning, diffing, and HTML reports."
 readme = "README.md"
 license = {file = "LICENSE"}
 requires-python = ">=3.9"
 authors = [
     {name = "Dinesh"},
 ]
-keywords = ["cybersecurity", "kali-linux", "port-scanner", "networking", "cli", "tcp"]
+keywords = [
+    "cybersecurity",
+    "kali-linux",
+    "port-scanner",
+    "network-scanner",
+    "service-detection",
+    "networking",
+    "cli",
+    "tcp",
+    "asyncio",
+]
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Environment :: Console",
@@ -21,10 +31,13 @@ classifiers = [
     "License :: OSI Approved :: MIT License",
     "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
     "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Security",
     "Topic :: System :: Networking",
 ]
@@ -40,3 +53,10 @@ portmapper = "portmapper:main"
 
 [tool.setuptools]
 py-modules = ["portmapper"]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E9", "F"]
