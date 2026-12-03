@@ -28,7 +28,7 @@ All notable changes to **PortMapper** are documented in this file.
 
 ### Fixed
 - Reverse DNS lookups no longer hold the shared cache lock during the network call.
-- Service-name lookups release their lock before calling `socket.getservbyport`, avoiding lock contention during scans.
+- Service-name lookup stays lock-protected because `socket.getservbyport` may use shared C-library state, while the cache avoids repeated lookups during scans.
 - Unreachable hosts are marked immediately by probe workers so queued probes for the same host are skipped promptly.
 - Baseline diffing treats JSON `null` fingerprint fields as empty strings instead of the literal string `"None"`.
 

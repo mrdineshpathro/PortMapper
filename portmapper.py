@@ -1295,17 +1295,19 @@ _RDNS_CACHE: dict[str, str | None] = {}
 
 def resolve_service_name(port: int) -> str:
     """Resolve TCP service name thread-safely using OS database with fallback."""
+    # getservbyport uses shared C-library state on some platforms, so the
+    # lookup itself must stay inside the lock. It reads a local database and
+    # is fast; the cache prevents repeated lookups.
     with _SERVICE_LOCK:
         cached = _SERVICE_CACHE.get(port)
-    if cached is not None:
-        return cached
-    try:
-        name = socket.getservbyport(port, "tcp")
-    except OSError:
-        name = COMMON_SERVICES.get(port, "unknown")
-    with _SERVICE_LOCK:
+        if cached is not None:
+            return cached
+        try:
+            name = socket.getservbyport(port, "tcp")
+        except OSError:
+            name = COMMON_SERVICES.get(port, "unknown")
         _SERVICE_CACHE[port] = name
-    return name
+        return name
 
 
 def resolve_hostname(ip_str: str) -> str | None:
